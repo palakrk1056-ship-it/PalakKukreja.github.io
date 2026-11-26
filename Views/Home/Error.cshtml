@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Error";
+}
+<section class="section">
+    <div class="container">
+        <h1>Something went wrong.</h1>
+        <p>Please try again later.</p>
+        @if (ViewData["RequestId"] is not null)
+        {
+            <p>Request ID: <code>@ViewData["RequestId"]</code></p>
+        }
+        <a asp-controller="Home" asp-action="Index">Return to home</a>
+    </div>
+</section>

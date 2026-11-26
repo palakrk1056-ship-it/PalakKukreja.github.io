@@ -1,0 +1,189 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Full Stack .NET Developer";
+}
+<section id="home" class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-100 py-5">
+            <div class="col-lg-8">
+                <p class="eyebrow mb-3">HELLO, I'M</p>
+                <h1 class="display-2 fw-bold">Palak Kukreja</h1>
+                <h2 class="hero-subtitle mb-4">Full Stack <span>.NET Developer</span></h2>
+                <p class="hero-copy mb-4">
+                    BCA graduate currently pursuing Full Stack .Net developer. I build reliable web applications using C#, ASP.NET Core, REST APIs,
+                    Entity Framework Core and PostgreSQL. I enjoy learning, solving problems
+                    and turning ideas into useful software.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn btn-primary btn-lg" href="#projects">Explore Projects</a>
+                    <a class="btn btn-outline-light btn-lg" href="#contact">Contact Me</a>
+                    <a class="btn btn-outline-light btn-lg" href="#resume">View Resume</a>
+                </div>
+                <div class="social-links mt-4">
+                    <a href="https://github.com/palakrk1056-ship-it" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/palak-kukreja-0051b7428/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="mailto:palakrk1056@gmail.com">Email</a>
+                </div>
+            </div>
+            @* <div class="col-lg-4 d-none d-lg-flex justify-content-center">
+                <div class="profile-placeholder"></div>
+            </div> *@
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section">
+    <div class="container">
+        <div class="section-heading"><p class="eyebrow">GET TO KNOW ME</p><h2>About Me</h2></div>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <p class="section-copy"> <h6> My professional journey and developing career profile </h6> <br/>
+
+                    BCA Graduate | Fresher <br/> <br/>
+
+                    I am an aspiring Full Stack .NET Developer focused on building maintainable
+                    web applications. My backend interests include C#, ASP.NET Core MVC and Web API, Dependency injection,
+                    RESTAPI, Entity Framework Core and relational databases like postgresql. I also work with
+                    HTML, CSS, JavaScript and Bootstrap to create responsive user interfaces. <br/> <br/> 
+                
+                    I value clean code, debugging, teamwork and continuous learning. I am looking
+                    for an opportunity where I can contribute to real projects and grow as a developer.
+                </p>
+            </div>
+            <div class="col-lg-4">
+                <div class="info-card">
+                    <p><strong>Role</strong><br />Full Stack .NET Developer</p>
+                    <p><strong>Core stack</strong><br />C# · ASP.NET Core · PostgreSQL · ASP.NET Core MVC · WEB API</p>
+                    <p class="mb-0"><strong>Availability</strong><br />Open to opportunities</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="section section-alt">
+    <div class="container">
+        <div class="section-heading"><p class="eyebrow">WHAT I WORK WITH</p><h2>Technical Skills</h2></div>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-3"><div class="skill-card"><h3>Backend</h3><p>C# · ASP.NET Core MVC · Web API · LINQ · php</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="skill-card"><h3>Frontend</h3><p>HTML5 · CSS3 · JavaScript · Bootstrap</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="skill-card"><h3>Database</h3><p>PostgreSQL · SQL Server · EF Core</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="skill-card"><h3>Tools</h3><p>Visual Studio · Git · GitHub · Postman · Swagger · Xampp</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="Experience" class="section section-alt">
+    <div class="container">
+        <div class="section-heading"><p class="eyebrow"> where company you work</p><h2>Professional Experience</h2></div>
+        <p class="section-copy"> Professional experience and practical learning. </p>
+        @* <div class="row g-3"> *@
+            <div class="row-lg-4">
+                <div class="info-card">
+                <h3> .NET core intern </h3>
+                <p> Dashmesh Software Solutions <br/>
+                    Jan 2026 - Feb 2026 | Bhavnagar <br/>
+                    
+                   · During internship i am working this techonology c# , ASP.NET , Web API , MVC , Entity framework core , Database Connectivity like postgresql. <br/>
+
+                   · implemented in the Web API concept in authentication , JWT Token , many APIs created. <br />
+
+                   · also implemented ASP.NET MVC concept in the web Forms Created. like frontend in use this template ex. : portfolio , web forms. <br />
+                    
+                </p>
+                </div>
+              </div>
+           </div>
+    </div>
+</section>
+
+<section id="projects" class="section">
+    <div class="container">
+        <div class="section-heading"><p class="eyebrow">SELECTED WORK</p><h2>My Projects</h2>
+            <p class="section-copy">Replace the sample projects and links with your own completed work.</p>
+        </div>
+        <div class="row g-4">
+            @foreach (var project in Model.Projects)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="project-card h-100">
+                        <div class="project-number">PROJECT @project.SortOrder.ToString("00")</div>
+                        <h3>@project.Title</h3>
+                        <p>@project.Summary</p>
+                        <p class="tech-list">@project.Technologies</p>
+                        <div class="d-flex gap-3 mt-auto">
+                            @if (!string.IsNullOrWhiteSpace(project.GitHubUrl))
+                            {
+                                <a href="@project.GitHubUrl" target="_blank" rel="noopener">GitHub ↗</a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(project.LiveUrl))
+                            {
+                                <a href="@project.LiveUrl" target="_blank" rel="noopener">Live Demo ↗</a>
+                            }
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section id="education" class="section section-alt">
+    <div class="container">
+        <div class="section-heading"><p class="eyebrow">MY BACKGROUND</p><h2>Education & Learning</h2></div>
+        <div class="info-card">
+            <h3 class="h5">Bachlor of Computer Science / BCA</h3>
+            <p class="mb-1">
+                <h6> MAHARAJA KRISHNAKUMARSINHJI BHAVNAGAR UNIVERSITY </h6> <br />
+                <h5> Shree Swaminarayan College of Computer Science </h5> 2023 - 2026 </p>
+            <p class="muted mb-0">Built a foundation in programming, databases, web development, software development and problem-solving, certifications and training here.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section">
+    <div class="container">
+        <div class="section-heading"><p class="eyebrow">LET'S CONNECT</p><h2>Contact Me</h2>
+            <p class="section-copy">Have an opportunity or a project idea? Send me a message.</p>
+        </div>
+        @if (TempData["ContactSuccess"] is string success)
+        {
+            <div class="alert alert-success" role="status">@success</div>
+        }
+        @if (TempData["ContactError"] is string error)
+        {
+            <div class="alert alert-warning" role="alert">@error</div>
+        }
+        <div class="row">
+            <div class="col-lg-8">
+                <form asp-controller="Contact" asp-action="Send" method="post" class="contact-form">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="Name" class="form-label">Your name</label>
+                            <input id="Name" name="Name" class="form-control" maxlength="80" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="Email" class="form-label">Email address</label>
+                            <input id="Email" name="Email" type="email" class="form-control" maxlength="150" required />
+                        </div>
+                        <div class="col-12">
+                            <label for="Subject" class="form-label">Subject</label>
+                            <input id="Subject" name="Subject" class="form-control" maxlength="150" />
+                        </div>
+                        <div class="col-12">
+                            <label for="Message" class="form-label">Message</label>
+                            <textarea id="Message" name="Message" class="form-control" rows="5" minlength="10" maxlength="3000" required></textarea>
+                        </div>
+                        <div class="col-12"><button type="submit" class="btn btn-primary btn-lg">Send Message</button></div>
+                    </div>
+                    @Html.AntiForgeryToken()
+                </form>
+            </div>
+            <div class="col-lg-4 contact-details">
+                <p><strong>Email</strong><br /><a href="mailto:palakrk1056@gmail.com">palakrk1056@gmail.com</a></p>
+                <p><strong>Location</strong><br />Bhavnagar, Gujrat</p>
+                <p><strong>LinkedIn</strong><br /><a href="https://www.linkedin.com/in/palak-kukreja-0051b7428/">linkedin.com/in/palak-kukreja-0051b7428</a></p>
+            </div>
+        </div>
+    </div>
+</section>
